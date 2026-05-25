@@ -1,0 +1,23 @@
+<div class="container">
+  <h2>Cadastrar Medicamento</h2>
+
+  <div *ngIf="erro" class="status error">{{ erro }}</div>
+
+  <form (ngSubmit)="salvar()" class="form">
+    <label>
+      Nome
+      <input type="text" name="nome" [(ngModel)]="nome" required />
+    </label>
+
+    <label>
+      Dosagem
+      <input type="text" name="dosagem" [(ngModel)]="dosagem" />
+    </label>
+
+    <div class="actions">
+      <button class="btn" type="submit" [disabled]="salvando">{{ salvando ? 'Salvando...' : 'Salvar' }}</button>
+      <a routerLink="/medicamentos" class="btn secondary">Voltar</a>
+    </div>
+  </form>
+</div>
+

@@ -1,0 +1,21 @@
+{
+  "clientes": [
+    {
+      "id": "1",
+      "nome": "Enzo",
+      "email": "a@gmail.com",
+      "telefone": "(11)976543-0075"
+    },
+    {
+      "id": "2",
+      "nome": "Valentina",
+      "email": "b@gmail.com",
+      "telefone": "(11)98765-9087"
+    }
+  ],
+  "medicamentos": [
+    { "id": 1, "nome": "Paracetamol", "dosagem": "500mg" },
+    { "id": 2, "nome": "Ibuprofeno", "dosagem": "400mg" }
+  ]
+}
+

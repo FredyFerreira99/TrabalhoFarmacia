@@ -1,0 +1,20 @@
+<div class="container">
+  <h2>Consultar Medicamento</h2>
+
+  <div *ngIf="carregando" class="status">Carregando...</div>
+  <div *ngIf="erro" class="status error">{{ erro }}</div>
+
+  <div *ngIf="!carregando && !erro">
+    <div *ngIf="medicamento" class="card">
+      <p><strong>ID:</strong> {{ medicamento.id }}</p>
+      <p><strong>Nome:</strong> {{ medicamento.nome }}</p>
+      <p><strong>Dosagem:</strong> {{ medicamento.dosagem }}</p>
+    </div>
+
+    <div class="actions">
+      <a routerLink="/medicamentos" class="btn secondary">Voltar</a>
+      <a *ngIf="medicamento" [routerLink]="['/medicamentos/alterar', medicamento.id]" class="btn">Alterar</a>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,12 @@
+<div class="container">
+  <h2>Excluir Medicamento</h2>
+
+  <div *ngIf="excluindo" class="status">Excluindo...</div>
+  <div *ngIf="erro" class="status error">{{ erro }}</div>
+  <div *ngIf="sucesso" class="status">Medicamento excluído com sucesso.</div>
+
+  <div class="actions">
+    <a routerLink="/medicamentos" class="btn secondary">Voltar</a>
+  </div>
+</div>
+

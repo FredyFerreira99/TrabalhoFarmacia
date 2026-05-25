@@ -1,0 +1,38 @@
+<div class="container">
+  <h2>Lista de Medicamentos</h2>
+
+  <div *ngIf="carregando" class="status">Carregando...</div>
+  <div *ngIf="erro" class="status error">{{ erro }}</div>
+
+  <div *ngIf="!carregando && !erro">
+    <div class="actions">
+      <a routerLink="/medicamentos/cadastrar" class="btn">+ Cadastrar</a>
+    </div>
+
+    <table class="table" *ngIf="listaMedicamentos.length > 0">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nome</th>
+          <th>Dosagem</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let m of listaMedicamentos">
+          <td>{{ m.id }}</td>
+          <td>{{ m.nome }}</td>
+          <td>{{ m.dosagem }}</td>
+          <td class="td-actions">
+            <a class="link" [routerLink]="['/medicamentos/consultar', m.id]">Consultar</a>
+            <a class="link" [routerLink]="['/medicamentos/alterar', m.id]">Alterar</a>
+            <button class="link btn-link" type="button" (click)="excluir(m.id)">Excluir</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="listaMedicamentos.length === 0" class="status">Nenhum medicamento cadastrado.</div>
+  </div>
+</div>
+
